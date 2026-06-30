@@ -1,0 +1,10 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "outDir": "../dist/mcp",
+    "rootDir": ".."
+  },
+  "include": ["server.ts", "../src/lib/**/*", "../prisma/**/*"]
+}

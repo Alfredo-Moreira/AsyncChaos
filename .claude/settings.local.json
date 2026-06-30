@@ -1,0 +1,31 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pnpm *)",
+      "Bash(npm *)",
+      "Bash(npx *)",
+      "Bash(node *)",
+      "Bash(tsx *)",
+      "Bash(docker *)",
+      "Bash(docker compose *)",
+      "Bash(mkdir *)",
+      "Bash(mv *)",
+      "Bash(cp *)",
+      "Bash(chmod *)",
+      "Bash(rm *)",
+      "Bash(ls *)",
+      "Bash(ls)",
+      "Bash(find *)",
+      "Bash(cat *)",
+      "Bash(echo *)",
+      "Bash(bash *)",
+      "Bash(sh *)",
+      "Bash(openssl *)",
+      "Bash(curl *)",
+      "Bash(jq *)",
+      "Bash(which *)",
+      "Bash(touch *)",
+      "Bash(grep *)"
+    ]
+  }
+}

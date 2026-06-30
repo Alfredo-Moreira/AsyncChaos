@@ -1,0 +1,10 @@
+node_modules
+.next
+.git
+# All env files — secrets are injected at runtime via compose env_file, never built in
+.env*
+docker-compose.test.yml
+MVP/
+docs/
+*.md
+!README.md

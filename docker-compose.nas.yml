@@ -1,0 +1,39 @@
+version: '3.9'
+
+# NAS deployment: pulls pre-built images from private registry.
+# PostgreSQL already runs on the NAS as 'postgres' on the nas-bridge network.
+#
+# Secrets (DATABASE_URL, NEXTAUTH_SECRET, …) come from a gitignored `.env.nas`
+# on the host — copy `.env.nas.example` to `.env.nas` and fill it in. The
+# asyncchaos role + database must exist first: run scripts/bootstrap-db.sql once
+# as the postgres superuser (see docs/deployment.md).
+
+services:
+  migrate:
+    image: 192.168.4.99:5000/asyncchaos-migrate:latest
+    platform: linux/arm64
+    container_name: asyncchaos-migrate
+    restart: no
+    env_file:
+      - .env.nas
+    networks:
+      - nas-bridge
+
+  app:
+    image: 192.168.4.99:5000/asyncchaos:latest
+    platform: linux/arm64
+    container_name: asyncchaos-app
+    restart: unless-stopped
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    env_file:
+      - .env.nas
+    ports:
+      - '3000:3000'
+    networks:
+      - nas-bridge
+
+networks:
+  nas-bridge:
+    external: true
